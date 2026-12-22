@@ -127,6 +127,233 @@
     box-decoration-break: clone;
   }
 
+  /* Sections : un écran environ, séparées par l'espace. */
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+
+  .section h2 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  }
+
+  /* Tête de section : le titre à gauche, une ligne à droite sur grand écran. */
+  .section-head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .section-head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+
+  /* Le seul style de carte : fond papier, filet fin, angles droits. */
+  .card {
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  /* Lignes de prix et d'informations : libellé à gauche, valeur à droite. */
+  .rows__row {
+    display: flex;
+    min-height: 2.75rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 0.6rem;
+  }
+
+  .rows__row dt {
+    font-weight: 600;
+  }
+
+  .rows__row dd {
+    text-align: right;
+  }
+
+  .rows__row--stack {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .rows__row--stack dd {
+    text-align: left;
+  }
+
+  @media (min-width: 480px) {
+    .rows__row--stack {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+  }
+
+  /* Emplacement d'une photo de la ferme, en attendant la vraie. */
+  .photo-slot {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px dashed #b9ab8f;
+    background: #e6dcc8;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  /* Cadre d'une vraie photo : angles droits, recadrage au format demandé. */
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  /* Valeur estimée, à faire valider par la ferme. */
+  .estimate {
+    margin-left: 0.25rem;
+    border: 1px solid #c9a24a;
+    border-radius: 0.25rem;
+    padding: 0 0.3em;
+    color: #6b4a00;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .credits summary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+  }
+
+  .photo-slot__subject {
+    max-width: 22rem;
+    color: var(--color-muted);
+  }
+
+  /* Champs de formulaire. */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid #a89c84;
+    border-radius: 0.375rem;
+    background: var(--color-paper);
+    padding: 0.7rem 0.9rem;
+    color: var(--color-ink);
+  }
+
+  .field:focus-visible {
+    outline-offset: 1px;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: #9a2a12;
+  }
+
+  /* Navigation : soulignement qui se dessine au survol. */
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    background: linear-gradient(currentColor, currentColor) left bottom 0.6rem / 0 1px no-repeat;
+    color: var(--color-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-size 200ms var(--ease-out-soft);
+  }
+
+  @media (hover: hover) {
+    .nav-link:hover {
+      background-size: 100% 1px;
+    }
+  }
+
+  .menu-toggle {
+    min-height: 2.75rem;
+    min-width: 5.5rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 0.5rem;
+    padding-inline: 1rem;
+    font-weight: 600;
+    touch-action: manipulation;
+  }
+
+  .footer-link {
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 160ms;
+  }
+
+  @media (hover: hover) {
+    .footer-link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  footer :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  /* Barre WhatsApp fixe sur téléphone, au-dessus de la zone du geste d'accueil. */
+  .whatsapp-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 30;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 50;
+    transform: translateY(-200%);
+    background: var(--color-ink);
+    padding: 0.75rem 1rem;
+    color: var(--color-paper);
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Accueil : remplit le premier écran sous l'en-tête. */
+  .hero {
+    --hero-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      --hero-ratio: 1 / 1;
+      min-height: calc(100svh - 4.5rem);
+    }
+  }
+
   .wrap {
     margin-inline: auto;
     width: 100%;
