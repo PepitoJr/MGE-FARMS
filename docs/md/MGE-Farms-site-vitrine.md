@@ -16,26 +16,26 @@ MGE Farms élève des poulets de chair et des lapins de race. L'activité a dém
 
 ## 2. Informations à fournir
 
-| Élément | Valeur |
-|---|---|
-| Logo (SVG ou PNG transparent) | `[À COMPLÉTER]` |
-| Numéro WhatsApp, avec indicatif du pays | `[À COMPLÉTER]` |
-| Téléphone et courriel de la ferme | `[À COMPLÉTER]` |
-| Ville et quartier | `[À COMPLÉTER]` |
-| Zone et frais de livraison | `[À COMPLÉTER]` |
-| Horaires de retrait ou de visite | `[À COMPLÉTER]` |
-| Liens des réseaux sociaux | `[À COMPLÉTER]` |
-| Nom de domaine | `[À COMPLÉTER]` |
-| Langues du site | Français ; autre langue `[À COMPLÉTER]` |
+| Élément                                 | Valeur                                  |
+| --------------------------------------- | --------------------------------------- |
+| Logo (SVG ou PNG transparent)           | `[À COMPLÉTER]`                         |
+| Numéro WhatsApp, avec indicatif du pays | `[À COMPLÉTER]`                         |
+| Téléphone et courriel de la ferme       | `[À COMPLÉTER]`                         |
+| Ville et quartier                       | `[À COMPLÉTER]`                         |
+| Zone et frais de livraison              | `[À COMPLÉTER]`                         |
+| Horaires de retrait ou de visite        | `[À COMPLÉTER]`                         |
+| Liens des réseaux sociaux               | `[À COMPLÉTER]`                         |
+| Nom de domaine                          | `[À COMPLÉTER]`                         |
+| Langues du site                         | Français ; autre langue `[À COMPLÉTER]` |
 
 ### Produits et prix
 
-| Produit | Format | Prix et devise | Disponibilité |
-|---|---|---|---|
-| Poulet de chair vivant | Poids `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| Produit                      | Format                          | Prix et devise  | Disponibilité   |
+| ---------------------------- | ------------------------------- | --------------- | --------------- |
+| Poulet de chair vivant       | Poids `[À COMPLÉTER]`           | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 | Poulet de chair prêt à cuire | `[À CONFIRMER : offert ou non]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
-| Lapin de chair | `[À CONFIRMER : offert ou non]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
-| Lapin reproducteur | Races `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| Lapin de chair               | `[À CONFIRMER : offert ou non]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| Lapin reproducteur           | Races `[À COMPLÉTER]`           | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
 ### Photos à prendre
 
@@ -99,7 +99,7 @@ Pile proposée, à confirmer :
 - Next.js (App Router), TypeScript et Tailwind CSS
 - Pages générées de façon statique
 - Produits et coordonnées regroupés dans un seul fichier, `data/site.ts`, pour changer un prix sans toucher aux composants
-- Hébergement : `[À COMPLÉTER]`
+- Hébergement : `Vercel`
 
 ### Arborescence
 
@@ -147,13 +147,13 @@ public/
 
 ## 8. Outils Claude
 
-| Étape | Outil |
-|---|---|
-| Design et construction | `taste-skill` |
-| Critique et finition | `impeccable` |
-| Confort sur téléphone | `mobile-native` |
-| Tests dans le navigateur | `playwright-cli` |
-| Référencement | `SEO & GEO & AEO Optimizer` |
+| Étape                    | Outil                       |
+| ------------------------ | --------------------------- |
+| Design et construction   | `taste-skill`               |
+| Critique et finition     | `impeccable`                |
+| Confort sur téléphone    | `mobile-native`             |
+| Tests dans le navigateur | `playwright-cli`            |
+| Référencement            | `SEO & GEO & AEO Optimizer` |
 
 `taste-skill` dirige le design. Ne pas le combiner avec `ui-ux-pro-max` ou `frontend-design`.
 
