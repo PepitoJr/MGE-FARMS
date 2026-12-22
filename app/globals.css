@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/*
+  Couleurs tirées du logo MGE Farms (vert feuille et orange).
+  Le vert porte la marque ; l'orange est la seule couleur d'accent, réservée aux boutons.
+*/
+@theme {
+  --color-paper: #f7f3ea;
+  --color-surface: #efe8da;
+  --color-line: #ddd3c0;
+  --color-ink: #1e2a1c;
+  --color-muted: #4d5948;
+  --color-brand: #2e6b2e;
+  --color-brand-deep: #1f4d22;
+  --color-accent: #e8842a;
+  --color-accent-hover: #f09a4c;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17 px : texte courant au-dessus de 16 px */
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Les champs à 16 px et plus évitent le zoom automatique sur iPhone. */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+
+@layer components {
+  /* Le seul style de bouton du site : orange, texte foncé (contraste AA). */
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-accent);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+      background-color 160ms var(--ease-out-soft),
+      transform 160ms var(--ease-out-soft);
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  /* Lien texte : soulignement qui se dessine au survol. */
+  .link {
+    color: var(--color-brand-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 160ms;
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* Information encore manquante, laissée visible comme le demande le brief. */
+  .todo {
+    border-radius: 0.25rem;
+    background: #fff4d6;
+    padding: 0 0.3em;
+    color: #6b4a00;
+    font-weight: 600;
+    box-decoration-break: clone;
+  }
+
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+/* Entrée discrète de l'accueil, une seule fois au chargement. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.enter {
+  animation: enter 700ms var(--ease-out-soft) both;
+}
+
+.enter-delay {
+  animation-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

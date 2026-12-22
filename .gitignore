@@ -1,0 +1,19 @@
+# dépendances
+/node_modules
+
+# build Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# environnement : jamais de secrets dans le dépôt
+.env
+.env*.local
+
+# outils
+.taste-skill/
+.playwright-cli/
+shots/
+npm-debug.log*
+.DS_Store
