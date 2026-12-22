@@ -58,7 +58,8 @@ export const site = {
   logo: "/images/logo.png",
   startDate: "novembre 2026",
   city: "Yaoundé",
-  district: "Messassi",
+  /** Les deux sites de la ferme, à Yaoundé. */
+  districts: ["Messassi", "Mendong"],
   country: "CM",
 
   /** Numéro WhatsApp : indicatif du pays, sans « + », espace ni tiret. */
@@ -192,7 +193,7 @@ export const about = {
   // Textes rédigés pour le site, à corriger par la ferme si besoin.
   story:
     "Un projet familial né d'une idée simple : vendre à Yaoundé des poulets et des lapins frais, élevés tout près, sans intermédiaire. Nous démarrons avec une première bande de poulets de chair et un cheptel de lapins de race, et nous agrandirons les bâtiments bande après bande." as Maybe,
-  team: "Une petite équipe familiale à Messassi, présente chaque jour pour les soins, l'alimentation et les commandes." as Maybe,
+  team: "Une petite équipe familiale à Messassi et à Mendong, présente chaque jour pour les soins, l'alimentation et les commandes." as Maybe,
   trainings:
     "Élevage de poulets de chair et de lapins, appris auprès de techniciens et d'éleveurs de la région." as Maybe,
   /** Services relevés sur les affiches de la ferme. */
@@ -235,10 +236,17 @@ export function whatsappLink(product?: string): string {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
-/** Recherche du quartier sur OpenStreetMap (pas de rue connue : le quartier seul). */
-export const mapLink = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
-  `${site.district} ${site.city}`,
-)}`;
+/** Les deux quartiers en toutes lettres : « Messassi et Mendong ». */
+export const districtsText = site.districts.join(" et ");
+
+/** Les deux quartiers avec la préposition : « à Messassi et à Mendong ». */
+export const districtsAt = site.districts.map((district) => `à ${district}`).join(" et ");
+
+/** Chaque site et sa recherche sur OpenStreetMap (pas de rue connue : le quartier seul). */
+export const locations = site.districts.map((district) => ({
+  district,
+  mapLink: `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${district} ${site.city}`)}`,
+}));
 
 export const nav = [
   { href: "#produits", label: "Produits" },

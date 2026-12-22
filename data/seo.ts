@@ -1,11 +1,11 @@
-import { site } from "./site";
+import { districtsAt, districtsText, site } from "./site";
 
 /** Adresse publique du site. Le nom de domaine est encore à fournir : variable NEXT_PUBLIC_SITE_URL. */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 export const seo = {
-  title: `Poulets de chair et lapins à ${site.city}, ${site.district} | ${site.name}`,
-  description: `Poulets de chair vivants ou prêts à cuire, lapins de chair et reproducteurs, élevés à ${site.district}, ${site.city}. Commande sur WhatsApp, livraison dans ${site.delivery.zone}.`,
+  title: `Poulets de chair et lapins à ${site.city}, ${districtsText} | ${site.name}`,
+  description: `Poulets de chair vivants ou prêts à cuire, lapins de chair et reproducteurs, élevés ${districtsAt}, ${site.city}. Commande sur WhatsApp, livraison dans ${site.delivery.zone}.`,
 };
 
 /** Données structurées LocalBusiness : uniquement les informations visibles sur la page. */
@@ -20,11 +20,12 @@ export function localBusinessJsonLd() {
     image: `${siteUrl}/opengraph-image.png`,
     telephone: site.phones.map((phone) => phone.tel),
     ...(site.email ? { email: site.email } : {}),
-    address: {
+    // Un site par quartier (pas de rue connue).
+    address: site.districts.map((district) => ({
       "@type": "PostalAddress",
-      addressLocality: `${site.district}, ${site.city}`,
+      addressLocality: `${district}, ${site.city}`,
       addressCountry: site.country,
-    },
+    })),
     areaServed: site.delivery.zone,
     ...(site.socials ? { sameAs: site.socials.map((social) => social.href) } : {}),
     // Même horaire que site.hours, au format schema.org (le dimanche sur rendez-vous n'y figure pas).

@@ -1,4 +1,4 @@
-import { mapLink, site, whatsappLink } from "@/data/site";
+import { locations, site, whatsappLink } from "@/data/site";
 import { ContactForm } from "./ContactForm";
 import { Value } from "./Todo";
 
@@ -44,14 +44,19 @@ export function Contact() {
               </dd>
             </div>
             <div className="rows__row rows__row--stack">
-              <dt>Quartier</dt>
+              <dt>Nos deux sites à {site.city}</dt>
               <dd className="flex flex-col gap-1">
-                <span>
-                  {site.district}, {site.city}
-                </span>
-                <a className="link" href={mapLink} target="_blank" rel="noopener noreferrer">
-                  Voir le quartier sur la carte
-                </a>
+                {locations.map((location) => (
+                  <a
+                    key={location.district}
+                    className="link"
+                    href={location.mapLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {location.district} : voir sur la carte
+                  </a>
+                ))}
               </dd>
             </div>
             <div className="rows__row rows__row--stack">

@@ -1,4 +1,4 @@
-import { hero, site } from "@/data/site";
+import { districtsText, hero, site } from "@/data/site";
 import { PhotoSlot } from "./PhotoSlot";
 import { WhatsAppButton } from "./WhatsAppButton";
 
@@ -8,7 +8,7 @@ export function Hero() {
       <div className="wrap grid items-center gap-10 py-12 md:grid-cols-12 md:gap-12 md:py-16">
         <div className="enter md:col-span-6">
           <p className="font-semibold text-brand-deep">
-            {site.district}, {site.city}
+            {districtsText}, {site.city}
           </p>
           <h1 id="accueil-titre" className="mt-4 text-[2.5rem] md:text-6xl">
             {hero.title}

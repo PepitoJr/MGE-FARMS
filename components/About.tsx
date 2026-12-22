@@ -1,4 +1,4 @@
-import { about, site } from "@/data/site";
+import { about, districtsText, site } from "@/data/site";
 import { PhotoSlot } from "./PhotoSlot";
 import { Value } from "./Todo";
 
@@ -9,7 +9,7 @@ export function About() {
         <div className="md:col-span-6">
           <h2 id="ferme-titre">La ferme et l&apos;équipe</h2>
           <p className="mt-6 text-xl leading-relaxed">
-            {site.name} a démarré en {site.startDate} à {site.district}, {site.city}.
+            {site.name} a démarré en {site.startDate} à {site.city}, sur deux sites : {districtsText}.
           </p>
           <p className="mt-4 text-lg text-muted">
             <Value value={about.story} label="histoire courte de la ferme" />

@@ -1,4 +1,4 @@
-import { farming, site } from "@/data/site";
+import { districtsAt, farming, site } from "@/data/site";
 import { PhotoSlot } from "./PhotoSlot";
 import { Value } from "./Todo";
 
@@ -9,7 +9,7 @@ export function Farming() {
         <div className="md:col-span-6">
           <h2 id="elevage-titre">Conditions d&apos;élevage</h2>
           <p className="mt-4 text-lg text-muted">
-            Poulets et lapins élevés à {site.district} depuis {site.startDate}. Ici, seulement ce que
+            Poulets et lapins élevés {districtsAt} depuis {site.startDate}. Ici, seulement ce que
             vous pouvez vérifier en visitant la ferme.
           </p>
 

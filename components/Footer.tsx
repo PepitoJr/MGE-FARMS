@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { illustrationCredits } from "@/data/photos";
-import { mapLink, nav, site } from "@/data/site";
+import { locations, nav, site } from "@/data/site";
 import { Todo } from "./Todo";
 
 export function Footer() {
@@ -13,9 +13,15 @@ export function Footer() {
             <p className="font-display text-3xl">{site.name}</p>
           </div>
           <p className="mt-4">
-            <a className="footer-link" href={mapLink} target="_blank" rel="noopener noreferrer">
-              {site.district}, {site.city}
-            </a>
+            {locations.map((location, index) => (
+              <span key={location.district}>
+                {index > 0 && " et "}
+                <a className="footer-link" href={location.mapLink} target="_blank" rel="noopener noreferrer">
+                  {location.district}
+                </a>
+              </span>
+            ))}
+            , {site.city}
           </p>
         </div>
 
