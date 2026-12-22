@@ -219,18 +219,6 @@
     background: var(--color-surface);
   }
 
-  /* Valeur estimée, à faire valider par la ferme. */
-  .estimate {
-    margin-left: 0.25rem;
-    border: 1px solid #c9a24a;
-    border-radius: 0.25rem;
-    padding: 0 0.3em;
-    color: #6b4a00;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
   .credits summary {
     display: inline-flex;
     min-height: 2.75rem;

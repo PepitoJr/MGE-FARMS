@@ -10,13 +10,13 @@ export function Confirm({ label }: { label: string }) {
   return <span className="todo">[À CONFIRMER : {label}]</span>;
 }
 
-/** Affiche la valeur, l'estimation avec son étiquette, ou [À COMPLÉTER] quand elle manque. */
+/**
+ * Affiche la valeur, ou [À COMPLÉTER] quand elle manque.
+ * Une estimation (est()) s'affiche comme une valeur normale : la ferme a accepté les prix
+ * du marché de Yaoundé. Elle reste repérable dans data/site.ts.
+ */
 export function Value({ value, label }: { value: Val; label?: string }) {
   if (value === null) return <Todo label={label} />;
   if (typeof value === "string") return <>{value}</>;
-  return (
-    <>
-      {value.value} <span className="estimate">estimé</span>
-    </>
-  );
+  return <>{value.value}</>;
 }

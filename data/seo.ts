@@ -16,6 +16,8 @@ export function localBusinessJsonLd() {
     name: site.name,
     description: seo.description,
     url: siteUrl,
+    logo: `${siteUrl}${site.logo}`,
+    image: `${siteUrl}/opengraph-image.png`,
     telephone: site.phones.map((phone) => phone.tel),
     ...(site.email ? { email: site.email } : {}),
     address: {
@@ -24,6 +26,8 @@ export function localBusinessJsonLd() {
       addressCountry: site.country,
     },
     areaServed: site.delivery.zone,
-    ...(site.hours ? { openingHours: site.hours } : {}),
+    ...(site.socials ? { sameAs: site.socials.map((social) => social.href) } : {}),
+    // Même horaire que site.hours, au format schema.org (le dimanche sur rendez-vous n'y figure pas).
+    ...(site.hours ? { openingHours: "Mo-Sa 08:00-18:00" } : {}),
   };
 }

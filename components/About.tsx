@@ -1,6 +1,6 @@
 import { about, site } from "@/data/site";
 import { PhotoSlot } from "./PhotoSlot";
-import { Confirm, Value } from "./Todo";
+import { Value } from "./Todo";
 
 export function About() {
   return (
@@ -16,13 +16,13 @@ export function About() {
           </p>
 
           <dl className="rows mt-8">
-            <div className="rows__row">
+            <div className="rows__row rows__row--stack">
               <dt>L&apos;équipe</dt>
               <dd>
                 <Value value={about.team} />
               </dd>
             </div>
-            <div className="rows__row">
+            <div className="rows__row rows__row--stack">
               <dt>Formations en élevage</dt>
               <dd>
                 <Value value={about.trainings} />
@@ -31,9 +31,6 @@ export function About() {
           </dl>
 
           <p className="mt-8 text-muted">{about.services}</p>
-          <p className="mt-2">
-            <Confirm label="services à présenter sur le site ou non" />
-          </p>
         </div>
 
         <div className="md:col-span-6">

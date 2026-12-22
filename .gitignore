@@ -17,3 +17,6 @@ next-env.d.ts
 shots/
 npm-debug.log*
 .DS_Store
+
+.vercel
+.env*

@@ -1,4 +1,4 @@
-import { pricesConfirmed, products } from "@/data/site";
+import { products } from "@/data/site";
 import { PhotoSlot } from "./PhotoSlot";
 import { Confirm, Value } from "./Todo";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -13,12 +13,6 @@ export function Products() {
             Prix en FCFA, à la ferme. Chaque bouton ouvre WhatsApp avec le produit déjà écrit.
           </p>
         </div>
-
-        {!pricesConfirmed && (
-          <p className="mt-6">
-            <Confirm label="prix des affiches et prix « estimé » d'après le marché de Yaoundé, à valider par la ferme" />
-          </p>
-        )}
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {products.map((product) => (

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { illustrationCredits } from "@/data/photos";
 import { mapLink, nav, site } from "@/data/site";
 import { Todo } from "./Todo";
@@ -7,14 +8,14 @@ export function Footer() {
     <footer className="bg-brand-deep text-paper">
       <div className="wrap grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="font-display text-3xl">{site.name}</p>
-          <p className="mt-3">
+          <div className="flex items-center gap-4">
+            <Image src={site.logo} width={96} height={96} alt="" className="size-24 shrink-0" />
+            <p className="font-display text-3xl">{site.name}</p>
+          </div>
+          <p className="mt-4">
             <a className="footer-link" href={mapLink} target="_blank" rel="noopener noreferrer">
               {site.district}, {site.city}
             </a>
-          </p>
-          <p className="mt-6 text-sm">
-            Logo : <Todo />
           </p>
         </div>
 
@@ -36,7 +37,12 @@ export function Footer() {
             <ul className="mt-2">
               {site.socials.map((social) => (
                 <li key={social.href}>
-                  <a className="footer-link flex min-h-11 items-center" href={social.href}>
+                  <a
+                    className="footer-link flex min-h-11 items-center"
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {social.label}
                   </a>
                 </li>

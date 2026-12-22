@@ -26,16 +26,29 @@ export type Photo = {
 };
 
 export const photos = {
+  /* La ferme telle qu'elle se projette : bâtiments d'élevage modernes, ventilés. */
   ferme: {
-    src: "/images/ferme-batiment.jpg",
-    alt: "Poulailler en bois et grillage sous un toit de tôle, au milieu de la verdure",
+    src: "/images/ferme-moderne.jpg",
+    alt: "Deux longs bâtiments d'élevage modernes de part et d'autre d'une allée de terre rouge, sous un ciel bleu",
     width: 1920,
-    height: 1080,
+    height: 1278,
     credit: {
-      by: "MEvalyn",
+      by: "USDA NRCS Texas",
+      licence: "Domaine public",
+      licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      page: "https://commons.wikimedia.org/wiki/File:Poultry_houses._(25085779736).jpg",
+    },
+  },
+  batiments: {
+    src: "/images/ferme-batiments.jpg",
+    alt: "Rangée de bâtiments d'élevage blancs au bout d'un grand terrain herbeux",
+    width: 1920,
+    height: 1433,
+    credit: {
+      by: "Idd ninga",
       licence: "CC BY-SA 4.0",
       licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      page: "https://commons.wikimedia.org/wiki/File:Chicken_house_super_in_Bbamba_Kasangati.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:Napoko_Farm.jpg",
     },
   },
   poulets: {

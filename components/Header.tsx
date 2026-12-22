@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/data/site";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -20,7 +21,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
-        <a href="#accueil" className="font-display text-2xl font-semibold text-brand-deep no-underline">
+        <a
+          href="#accueil"
+          className="flex items-center gap-3 font-display text-2xl font-semibold text-brand-deep no-underline"
+        >
+          <Image src={site.logo} width={52} height={52} alt="" priority className="size-13 shrink-0" />
           {site.name}
         </a>
 

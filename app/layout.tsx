@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: seo.title,
     description: seo.description,
     url: "/",
-    // Image de partage (1200 x 630) à ajouter avec une vraie photo de la ferme : app/opengraph-image.jpg
+    // Image de partage : app/opengraph-image.png (le logo, 1200 x 630), ajoutée par Next.js.
   },
 };
 

@@ -34,7 +34,13 @@ export function Contact() {
             <div className="rows__row rows__row--stack">
               <dt>Courriel</dt>
               <dd>
-                <Value value={site.email} />
+                {site.email ? (
+                  <a className="link break-all" href={`mailto:${site.email}`}>
+                    {site.email}
+                  </a>
+                ) : (
+                  <Value value={site.email} />
+                )}
               </dd>
             </div>
             <div className="rows__row rows__row--stack">
@@ -57,7 +63,7 @@ export function Contact() {
             <div className="rows__row rows__row--stack">
               <dt>Livraison</dt>
               <dd>
-                Dans {site.delivery.zone}. Frais : <Value value={site.delivery.fee} />
+                {site.delivery.promise} Frais : <Value value={site.delivery.fee} />
               </dd>
             </div>
           </dl>

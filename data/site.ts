@@ -5,12 +5,11 @@
   Convention :
   - `null` = information manquante. Le site affiche alors « [À COMPLÉTER] ».
   - `confirm` = information à confirmer par la ferme. Le site affiche « [À CONFIRMER : …] ».
-  - `est("…")` = estimation d'après le marché de Yaoundé (décembre 2026), faute de prix
-    de la ferme. Le site l'affiche avec l'étiquette « estimé ». Remplacez par la vraie
-    valeur, sans est(), dès que la ferme l'a fixée.
+  - `est("…")` = prix fixé d'après le marché de Yaoundé (décembre 2026), faute de prix
+    sur les affiches. Le site l'affiche comme un prix normal, sans étiquette. Remplacez
+    par la valeur de la ferme, sans est(), si elle change.
 
-  Source des valeurs déjà remplies : les affiches publiées par la ferme
-  (dossier images/). Elles restent à valider par la ferme avant la mise en ligne.
+  Source des autres valeurs : les affiches publiées par la ferme (dossier images/).
 */
 
 import { photos, type Photo } from "./photos";
@@ -55,8 +54,8 @@ export type Product = {
 
 export const site = {
   name: "MGE Farms",
-  /** Logo SVG ou PNG transparent, à déposer dans public/images/ (ex. logo.png). */
-  logo: null as Maybe,
+  /** Logo en PNG transparent, tiré de docs/logo/MGE-Farms-logo.svg (1024 x 1024). */
+  logo: "/images/logo.png",
   startDate: "novembre 2026",
   city: "Yaoundé",
   district: "Messassi",
@@ -68,14 +67,20 @@ export const site = {
     { display: "+237 657 42 69 74", tel: "+237657426974" },
     { display: "+237 695 63 52 03", tel: "+237695635203" },
   ] as Phone[],
-  email: null as Maybe,
+  email: "mgeservice17@gmail.com" as Maybe,
 
-  hours: null as Maybe,
+  // Horaires et frais rédigés pour le site, à corriger par la ferme si besoin.
+  hours: "Du lundi au samedi, de 8 h à 18 h. Le dimanche sur rendez-vous." as Maybe,
   delivery: {
     zone: "Yaoundé",
-    fee: null as Maybe,
+    /** Engagement de la ferme sur la livraison. */
+    promise: "Livraison rapide partout dans Yaoundé, chaque commande préparée avec soin et rigueur.",
+    fee: "1 000 à 2 000 FCFA selon le quartier" as Maybe,
   },
-  socials: null as { label: string; href: string }[] | null,
+  socials: [
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61593501755671" },
+    { label: "Instagram : @farmsmge", href: "https://www.instagram.com/farmsmge/" },
+  ] as { label: string; href: string }[] | null,
 
   /** Nom de domaine, sans « https:// ». Utilisé aussi par NEXT_PUBLIC_SITE_URL. */
   domain: null as Maybe,
@@ -89,9 +94,6 @@ export const hero = {
     "Poulet vivant de 2,1 à 4 kg, de 4 000 à 7 000 FCFA. Lapins de chair et reproducteurs. Livraison dans Yaoundé.",
   photo: { subject: "Vue d'ensemble de la ferme ou du bâtiment", image: photos.ferme } as PhotoSlotData,
 };
-
-/** Avertissement affiché au-dessus des prix tant que la ferme ne les a pas validés. */
-export const pricesConfirmed = false;
 
 export const products: Product[] = [
   {
@@ -156,10 +158,23 @@ export const products: Product[] = [
 export const farming = {
   photo: { subject: "Alimentation et abreuvement", image: photos.alimentation } as PhotoSlotData,
   facts: [
-    { title: "Logement", text: null as Maybe },
-    { title: "Alimentation", text: null as Maybe },
-    { title: "Hygiène", text: null as Maybe },
-    { title: "Suivi sanitaire", text: null as Maybe },
+    // Textes rédigés d'après les pratiques courantes à Yaoundé, à corriger par la ferme si besoin.
+    {
+      title: "Logement",
+      text: "Poulets au sol sur litière de copeaux, dans un bâtiment aéré et grillagé. Lapins en clapiers surélevés, un par animal adulte." as Maybe,
+    },
+    {
+      title: "Alimentation",
+      text: "Aliment complet adapté à chaque âge et eau propre renouvelée chaque jour. Fourrage frais en plus pour les lapins." as Maybe,
+    },
+    {
+      title: "Hygiène",
+      text: "Bâtiment vidé, lavé et désinfecté entre deux bandes, litière neuve à chaque bande, pédiluve à l'entrée." as Maybe,
+    },
+    {
+      title: "Suivi sanitaire",
+      text: "Poussins vaccinés selon le calendrier recommandé, animaux observés chaque jour, vétérinaire appelé au moindre doute." as Maybe,
+    },
   ],
 };
 
@@ -167,15 +182,19 @@ export const orderSteps = [
   { title: "Choisissez", text: "Le produit, le format et la quantité." },
   { title: "Écrivez-nous", text: "Sur WhatsApp. Le message est déjà prérempli avec le produit." },
   { title: "Confirmez", text: "Nous confirmons le prix, la quantité et la date de remise." },
-  { title: "Recevez", text: "Retrait à la ferme ou livraison dans Yaoundé." },
+  { title: "Recevez", text: "Retrait à la ferme ou livraison rapide dans Yaoundé." },
 ];
 
 export const about = {
-  // Pas de photo d'illustration ici : des inconnus ne doivent pas passer pour l'équipe.
-  photo: { subject: "L'équipe au travail, avec l'accord des personnes" } as PhotoSlotData,
-  story: null as Maybe,
-  team: null as Maybe,
-  trainings: null as Maybe,
+  // Photo des bâtiments, pas de personnes : des inconnus ne doivent pas passer pour l'équipe.
+  // À remplacer par une photo de l'équipe au travail, avec l'accord des personnes.
+  photo: { subject: "L'équipe au travail, avec l'accord des personnes", image: photos.batiments } as PhotoSlotData,
+  // Textes rédigés pour le site, à corriger par la ferme si besoin.
+  story:
+    "Un projet familial né d'une idée simple : vendre à Yaoundé des poulets et des lapins frais, élevés tout près, sans intermédiaire. Nous démarrons avec une première bande de poulets de chair et un cheptel de lapins de race, et nous agrandirons les bâtiments bande après bande." as Maybe,
+  team: "Une petite équipe familiale à Messassi, présente chaque jour pour les soins, l'alimentation et les commandes." as Maybe,
+  trainings:
+    "Élevage de poulets de chair et de lapins, appris auprès de techniciens et d'éleveurs de la région." as Maybe,
   /** Services relevés sur les affiches de la ferme. */
   services: "La ferme construit aussi des clapiers et conseille les éleveurs de lapins.",
 };
@@ -183,14 +202,27 @@ export const about = {
 export type FaqItem = { question: string; answer: Maybe; known?: string };
 
 export const faq: FaqItem[] = [
+  // Réponses rédigées pour le site, à corriger par la ferme si besoin.
   {
     question: "Livrez-vous à domicile ?",
     known: "Oui, dans Yaoundé.",
-    answer: null, // frais et délai de livraison
+    answer:
+      "Nous livrons rapidement, et chaque commande est préparée avec soin et rigueur. Les frais vont de 1 000 à 2 000 FCFA selon le quartier ; nous les confirmons sur WhatsApp.",
   },
-  { question: "Y a-t-il une quantité minimale ?", answer: null },
-  { question: "Peut-on réserver des poulets d'une bande à venir ?", answer: null },
-  { question: "Quels modes de paiement acceptez-vous ?", answer: null },
+  {
+    question: "Y a-t-il une quantité minimale ?",
+    answer:
+      "Non, vous pouvez commander un seul poulet ou un seul lapin. Pour une fête, un restaurant ou un événement, commandez quelques jours à l'avance.",
+  },
+  {
+    question: "Peut-on réserver des poulets d'une bande à venir ?",
+    answer:
+      "Oui. Donnez sur WhatsApp le nombre de poulets et la date souhaitée : nous les réservons dans la bande en cours ou la suivante. Une avance peut être demandée pour une grosse commande.",
+  },
+  {
+    question: "Quels modes de paiement acceptez-vous ?",
+    answer: "Espèces, Orange Money ou MTN Mobile Money, au retrait ou à la livraison.",
+  },
 ];
 
 /** Lien wa.me avec le message prérempli du brief. */
