@@ -5,8 +5,8 @@ import { Value } from "./Todo";
 export function Farming() {
   return (
     <section id="elevage" aria-labelledby="elevage-titre" className="section">
-      <div className="wrap grid gap-10 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-6">
+      <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-6">
           <h2 id="elevage-titre">Conditions d&apos;élevage</h2>
           <p className="mt-4 text-lg text-muted">
             Poulets et lapins élevés {districtsAt} depuis {site.startDate}. Ici, seulement ce que
@@ -25,8 +25,8 @@ export function Farming() {
           </dl>
         </div>
 
-        <div className="md:col-span-6">
-          <PhotoSlot photo={farming.photo} ratio="4 / 3" />
+        <div className="order-first lg:order-none lg:col-span-6">
+          <PhotoSlot photo={farming.photo} ratio="var(--side-ratio)" className="side-photo" note />
         </div>
       </div>
     </section>

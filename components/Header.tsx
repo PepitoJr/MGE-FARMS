@@ -29,7 +29,7 @@ export function Header() {
           {site.name}
         </a>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav aria-label="Navigation principale" className="hidden xl:block">
           <ul className="flex items-center gap-7">
             {nav.map((item) => (
               <li key={item.href}>
@@ -47,7 +47,7 @@ export function Header() {
 
         <button
           type="button"
-          className="menu-toggle lg:hidden"
+          className="menu-toggle xl:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           onClick={() => setOpen((value) => !value)}
@@ -60,7 +60,7 @@ export function Header() {
         id="menu-mobile"
         aria-label="Navigation principale"
         hidden={!open}
-        className="border-t border-line bg-paper lg:hidden"
+        className="border-t border-line bg-paper xl:hidden"
       >
         <ul className="wrap flex flex-col py-4">
           {nav.map((item) => (

@@ -3,10 +3,13 @@ import { PhotoSlot } from "./PhotoSlot";
 import { Confirm, Value } from "./Todo";
 import { WhatsAppButton } from "./WhatsAppButton";
 
+/** Vrai tant qu'une photo de produit n'est pas une photo de la ferme. */
+const hasIllustrations = products.some((product) => product.photo.image?.credit);
+
 /** Grille de prix : une ligne par âge, une colonne par sexe. */
 function PriceTable({ grid }: { grid: PriceGrid }) {
   return (
-    <table className="price-table mt-6">
+    <table className="price-table">
       <caption>{grid.caption}</caption>
       <thead>
         <tr>
@@ -38,30 +41,26 @@ export function Products() {
           <h2 id="produits-titre">Produits et prix</h2>
           <p className="text-muted">
             Prix en FCFA, à la ferme. Chaque bouton ouvre WhatsApp avec le produit déjà écrit.
+            {hasIllustrations && " Photos d'illustration, en attendant celles de la ferme."}
           </p>
         </div>
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {products.map((product) => (
-            <li key={product.id} id={product.id} className={`card flex flex-col ${product.priceGrid ? "md:col-span-2 md:flex-row" : ""}`}>
-              {product.secondPhoto ? (
-                // Pleine largeur : les deux photos côte à côte sur téléphone, empilées à gauche ensuite.
-                <div className="grid shrink-0 grid-cols-2 md:w-[44%] md:grid-cols-1 md:grid-rows-2">
-                  {[product.photo, product.secondPhoto].map((photo) => (
-                    <PhotoSlot
-                      key={photo.subject}
-                      photo={photo}
-                      ratio="var(--duo-ratio)"
-                      sizes="(min-width: 768px) 42vw, 50vw"
-                      className="photo-duo"
-                    />
-                  ))}
-                </div>
-              ) : (
-                <PhotoSlot photo={product.photo} ratio="16 / 9" sizes="(min-width: 768px) 46vw, 100vw" />
-              )}
+            <li
+              key={product.id}
+              id={product.id}
+              className={`card product ${product.priceGrid ? "product--wide md:col-span-2" : ""}`}
+            >
+              <div className="product__photo">
+                <PhotoSlot
+                  photo={product.photo}
+                  ratio={product.priceGrid ? "4 / 3" : "3 / 2"}
+                  sizes="(min-width: 768px) 46vw, 100vw"
+                />
+              </div>
 
-              <div className="flex flex-1 flex-col p-6 md:p-8">
+              <div className="product__intro">
                 <h3 className="text-2xl">{product.name}</h3>
                 <p className="mt-2 text-muted">{product.summary}</p>
                 {product.confirm && (
@@ -69,10 +68,12 @@ export function Products() {
                     <Confirm label={product.confirm} />
                   </p>
                 )}
+              </div>
 
+              <div className="product__prices">
                 {product.priceGrid && <PriceTable grid={product.priceGrid} />}
 
-                <dl className={`rows ${product.priceGrid ? "mt-2" : "mt-6"}`}>
+                <dl className={`rows ${product.priceGrid ? "mt-2" : ""}`}>
                   {product.rows.map((row) => (
                     <div key={row.label} className="rows__row">
                       <dt>{row.label}</dt>
@@ -96,15 +97,16 @@ export function Products() {
                     </dd>
                   </div>
                 </dl>
+              </div>
 
-                <div className="mt-auto pt-8">
-                  <WhatsAppButton
-                    product={product.orderName}
-                    details={product.orderDetails}
-                    label="Commander"
-                    ariaLabel={`Commander sur WhatsApp : ${product.name}`}
-                  />
-                </div>
+              <div className="product__action">
+                <WhatsAppButton
+                  product={product.orderName}
+                  details={product.orderDetails}
+                  label="Commander"
+                  ariaLabel={`Commander sur WhatsApp : ${product.name}`}
+                  className="w-full md:w-auto"
+                />
               </div>
             </li>
           ))}

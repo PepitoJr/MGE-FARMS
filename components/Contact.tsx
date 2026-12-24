@@ -23,7 +23,7 @@ export function Contact() {
             </div>
             <div className="rows__row rows__row--stack">
               <dt>Téléphone</dt>
-              <dd className="flex flex-col gap-1">
+              <dd className="flex flex-col items-start">
                 {site.phones.map((phone) => (
                   <a key={phone.tel} className="link" href={`tel:${phone.tel}`}>
                     {phone.display}
@@ -45,7 +45,7 @@ export function Contact() {
             </div>
             <div className="rows__row rows__row--stack">
               <dt>Nos deux sites à {site.city}</dt>
-              <dd className="flex flex-col gap-1">
+              <dd className="flex flex-col items-start">
                 {locations.map((location) => (
                   <a
                     key={location.district}

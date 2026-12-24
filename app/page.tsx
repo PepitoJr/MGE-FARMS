@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="contenu" tabIndex={-1} className="pb-24 md:pb-0">
+      <main id="contenu" tabIndex={-1}>
         <Hero />
         <Products />
         <Farming />

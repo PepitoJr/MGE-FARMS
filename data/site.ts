@@ -61,8 +61,6 @@ export type Product = {
   /** Précision demandée dans le message WhatsApp, par exemple l'âge et le sexe. */
   orderDetails?: string;
   photo: PhotoSlotData;
-  /** Deuxième photo, pour une fiche en pleine largeur. */
-  secondPhoto?: PhotoSlotData;
 };
 
 export const site = {
@@ -104,8 +102,11 @@ export const site = {
 
 export const hero = {
   title: "Poulets de chair et lapins de race, élevés à Yaoundé",
-  subline:
-    "Poulet vivant de 2,1 à 4 kg, de 4 000 à 7 000 FCFA. Lapin de 1 à 7 mois, de 2 500 à 18 000 FCFA. Livraison dans Yaoundé.",
+  /** Prix de départ et prix le plus haut de chaque produit, repris des fiches plus bas : à changer aux deux endroits. */
+  prices: [
+    { label: "Poulet vivant", price: "de 4 000 à 7 000 FCFA", href: "#poulet-vivant" },
+    { label: "Lapin vivant", price: "de 2 500 à 18 000 FCFA", href: "#lapins" },
+  ],
   photo: { subject: "Vue d'ensemble de la ferme ou du bâtiment", image: photos.ferme } as PhotoSlotData,
 };
 
@@ -122,12 +123,13 @@ export const products: Product[] = [
     ],
     availability: est("Sur commande"),
     orderName: "poulet de chair vivant",
+    orderDetails: "Poids souhaité (2,1 kg, 3 kg ou 4 kg)",
     photo: { subject: "Poulets de la bande en cours", image: photos.poulets },
   },
   {
     id: "poulet-pret",
     name: "Poulet prêt à cuire",
-    summary: "Le poulet vivant de votre choix, plumé et vidé à la ferme. Découpe sur demande.",
+    summary: "Le poulet vivant de votre choix, plumé et vidé à la ferme. Découpe sur demande. Les prix ci-dessous s'ajoutent à celui du poulet vivant.",
     rows: [
       // Nettoyage : service annoncé sur les affiches ; prix estimé (plumage au marché : 300 à 500 FCFA).
       { label: "Nettoyage", price: est("+ 500 FCFA") },
@@ -136,6 +138,7 @@ export const products: Product[] = [
     ],
     availability: est("Sur commande"),
     orderName: "poulet prêt à cuire",
+    orderDetails: "Poids souhaité (2,1 kg, 3 kg ou 4 kg)",
     photo: { subject: "Produit prêt à être remis au client", image: photos.pouletPret },
   },
   {
@@ -165,7 +168,6 @@ export const products: Product[] = [
     orderName: "lapin",
     orderDetails: "Âge et sexe de chaque lapin",
     photo: { subject: "Lapins, une photo nette par race", image: photos.lapinsRace },
-    secondPhoto: { subject: "Lapins de chair", image: photos.lapinChair },
   },
 ];
 
@@ -173,10 +175,10 @@ export const products: Product[] = [
 export const farming = {
   photo: { subject: "Alimentation et abreuvement", image: photos.alimentation } as PhotoSlotData,
   facts: [
-    // Textes rédigés d'après les pratiques courantes à Yaoundé, à corriger par la ferme si besoin.
+    // Quatre points confirmés par la ferme le 24 décembre 2026.
     {
       title: "Logement",
-      text: "Poulets au sol sur litière de copeaux, dans un bâtiment aéré et grillagé. Lapins en clapiers surélevés, un par animal adulte." as Maybe,
+      text: "Poulets au sol sur litière de copeaux, dans un bâtiment aéré et grillagé. Lapins en cages surélevées (clapiers), une par animal adulte." as Maybe,
     },
     {
       title: "Alimentation",
@@ -184,7 +186,7 @@ export const farming = {
     },
     {
       title: "Hygiène",
-      text: "Bâtiment vidé, lavé et désinfecté entre deux bandes, litière neuve à chaque bande, pédiluve à l'entrée." as Maybe,
+      text: "Bâtiment vidé, lavé et désinfecté après chaque groupe de poulets, puis litière neuve. Bac de désinfection pour les chaussures à l'entrée." as Maybe,
     },
     {
       title: "Suivi sanitaire",
@@ -194,8 +196,8 @@ export const farming = {
 };
 
 export const orderSteps = [
-  { title: "Choisissez", text: "Le produit, le format et la quantité." },
-  { title: "Écrivez-nous", text: "Sur WhatsApp. Le message est déjà prérempli avec le produit." },
+  { title: "Choisissez", text: "Un poulet ou un lapin, son poids ou son âge, et la quantité." },
+  { title: "Écrivez-nous", text: "Sur WhatsApp. Le message est déjà commencé : complétez la quantité et votre quartier." },
   { title: "Confirmez", text: "Nous confirmons le prix, la quantité et la date de remise." },
   { title: "Recevez", text: "Retrait à la ferme ou livraison rapide dans Yaoundé." },
 ];
@@ -206,13 +208,13 @@ export const about = {
   photo: { subject: "L'équipe au travail, avec l'accord des personnes", image: photos.batiments } as PhotoSlotData,
   // Textes rédigés pour le site, à corriger par la ferme si besoin.
   story:
-    "Un projet familial né d'une idée simple : vendre à Yaoundé des poulets et des lapins frais, élevés tout près, sans intermédiaire. Nous démarrons avec une première bande de poulets de chair et un cheptel de lapins de race, et nous agrandirons les bâtiments bande après bande." as Maybe,
+    "Un projet familial né d'une idée simple : vendre à Yaoundé des poulets et des lapins frais, élevés tout près, sans intermédiaire. Nous démarrons avec un premier groupe de poulets de chair et un élevage de lapins de race, et nous agrandirons les bâtiments peu à peu." as Maybe,
   team: "Une petite équipe familiale à Messassi et à Mendong, présente chaque jour pour les soins, l'alimentation et les commandes." as Maybe,
   trainings:
     "Élevage de poulets de chair et de lapins, appris auprès de techniciens et d'éleveurs de la région." as Maybe,
   /** Services relevés sur les affiches de la ferme. */
   services:
-    "La ferme construit aussi des clapiers, conseille les éleveurs de lapins et propose une formation en cuniculture, l'élevage de lapins.",
+    "La ferme construit aussi des clapiers (cages à lapins), conseille les éleveurs de lapins et propose une formation en élevage de lapins (cuniculture).",
 };
 
 export type FaqItem = { question: string; answer: Maybe; known?: string };
@@ -231,15 +233,15 @@ export const faq: FaqItem[] = [
       "Non, vous pouvez commander un seul poulet ou un seul lapin. Pour une fête, un restaurant ou un événement, commandez quelques jours à l'avance.",
   },
   {
-    question: "Peut-on réserver des poulets d'une bande à venir ?",
+    question: "Peut-on réserver des poulets à l'avance ?",
     answer:
-      "Oui. Donnez sur WhatsApp le nombre de poulets et la date souhaitée : nous les réservons dans la bande en cours ou la suivante. Une avance peut être demandée pour une grosse commande.",
+      "Oui. Donnez sur WhatsApp le nombre de poulets et la date souhaitée : nous les réservons parmi les poulets en cours d'élevage ou les suivants. Une avance peut être demandée pour une grosse commande.",
   },
   {
     // Formation confirmée par la ferme le 24 décembre 2026. Prix pas encore fixé : l'ajouter ici ensuite.
     question: "Proposez-vous une formation en élevage de lapins ?",
     answer:
-      "Oui, MGE Farms propose une formation en cuniculture. Le prix n'est pas encore fixé : écrivez-nous sur WhatsApp pour dire que vous êtes intéressé.",
+      "Oui, MGE Farms propose une formation en élevage de lapins. Le prix n'est pas encore fixé : écrivez-nous sur WhatsApp pour dire que vous êtes intéressé.",
   },
   {
     question: "Quels modes de paiement acceptez-vous ?",
@@ -250,7 +252,9 @@ export const faq: FaqItem[] = [
 /** Lien wa.me avec le message prérempli du brief, et une ligne de précision si le produit en demande une. */
 export function whatsappLink(product?: string, details?: string): string {
   const text = [
-    `Bonjour MGE Farms, je suis intéressé par : ${product ?? "vos produits"}.`,
+    product
+      ? `Bonjour MGE Farms, je suis intéressé par : ${product}.`
+      : "Bonjour MGE Farms, je suis intéressé par (poulet vivant, poulet prêt à cuire ou lapin) :",
     ...(details ? [`${details} :`] : []),
     "Quantité :",
     "Ville ou quartier :",

@@ -1,30 +1,40 @@
-import { districtsText, hero, site } from "@/data/site";
+import { districtsAt, hero, site } from "@/data/site";
 import { PhotoSlot } from "./PhotoSlot";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 export function Hero() {
   return (
-    <section id="accueil" aria-labelledby="accueil-titre" className="hero border-b border-line">
-      <div className="wrap grid items-center gap-10 py-12 md:grid-cols-12 md:gap-12 md:py-16">
+    <section id="accueil" aria-labelledby="accueil-titre" className="border-b border-line">
+      <div className="wrap grid items-center gap-5 pb-10 md:grid-cols-12 md:gap-12 md:py-12">
         <div className="enter md:col-span-6">
-          <p className="font-semibold text-brand-deep">
-            {districtsText}, {site.city}
-          </p>
-          <h1 id="accueil-titre" className="mt-4 text-[2.5rem] md:text-6xl">
+          <h1 id="accueil-titre" className="text-[clamp(2.25rem,10.2vw,2.5rem)] md:text-5xl lg:text-6xl">
             {hero.title}
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted">{hero.subline}</p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+
+          <ul className="mt-5 max-w-[30rem] border-t border-line md:mt-8">
+            {hero.prices.map((item) => (
+              <li key={item.href} className="border-b border-line">
+                <a className="price-link" href={item.href}>
+                  <span className="price-link__label">{item.label}</span>
+                  <span className="tabular-nums">{item.price}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-5 max-w-xl text-lg text-muted">
+            {districtsAt.replace(/^à/, "À")}. Retrait à la ferme ou livraison dans {site.delivery.zone}.
+          </p>
+
+          {/* Sur téléphone, la barre fixe du bas porte déjà ce bouton. */}
+          <div className="mt-8 hidden md:block">
             <WhatsAppButton />
-            <a className="link self-start sm:self-auto" href="#produits">
-              Voir les produits et les prix
-            </a>
           </div>
         </div>
 
-        <div className="enter enter-delay md:col-span-6">
-          {/* Image d'accueil, chargée en priorité (LCP). */}
-          <PhotoSlot photo={hero.photo} ratio="var(--hero-ratio)" priority />
+        {/* Image d'accueil, chargée en priorité (LCP) et sans animation. En premier sur téléphone, bord à bord. */}
+        <div className="order-first -mx-5 md:order-none md:col-span-6 md:mx-0">
+          <PhotoSlot photo={hero.photo} ratio="var(--hero-ratio)" className="hero-photo" priority note />
         </div>
       </div>
     </section>

@@ -5,8 +5,8 @@ import { Value } from "./Todo";
 export function About() {
   return (
     <section id="ferme" aria-labelledby="ferme-titre" className="section">
-      <div className="wrap grid gap-10 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-6">
+      <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-6">
           <h2 id="ferme-titre">La ferme et l&apos;équipe</h2>
           <p className="mt-6 text-xl leading-relaxed">
             {site.name} a démarré en {site.startDate} à {site.city}, sur deux sites : {districtsText}.
@@ -33,8 +33,8 @@ export function About() {
           <p className="mt-8 text-muted">{about.services}</p>
         </div>
 
-        <div className="md:col-span-6">
-          <PhotoSlot photo={about.photo} ratio="4 / 3" />
+        <div className="order-first lg:order-none lg:col-span-6">
+          <PhotoSlot photo={about.photo} ratio="var(--side-ratio)" className="side-photo" note />
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ import { Todo } from "./Todo";
 
 export function Footer() {
   return (
-    <footer className="bg-brand-deep text-paper">
+    <footer className="on-green pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
       <div className="wrap grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="flex items-center gap-4">
@@ -16,7 +16,7 @@ export function Footer() {
             {locations.map((location, index) => (
               <span key={location.district}>
                 {index > 0 && " et "}
-                <a className="footer-link" href={location.mapLink} target="_blank" rel="noopener noreferrer">
+                <a className="footer-link inline-flex min-h-11 items-center" href={location.mapLink} target="_blank" rel="noopener noreferrer">
                   {location.district}
                 </a>
               </span>
@@ -74,7 +74,7 @@ export function Footer() {
                     <a className="footer-link" href={photo.credit.page} target="_blank" rel="noopener noreferrer">
                       {photo.alt}
                     </a>{" "}
-                    : {photo.credit.by}, Wikimedia Commons,{" "}
+                    : {photo.credit.by}, {photo.credit.source ?? "Wikimedia Commons"},{" "}
                     <a className="footer-link" href={photo.credit.licenceUrl} target="_blank" rel="noopener noreferrer">
                       {photo.credit.licence}
                     </a>

@@ -3,26 +3,32 @@ import { WhatsAppButton } from "./WhatsAppButton";
 
 export function HowToOrder() {
   return (
-    <section id="commander" aria-labelledby="commander-titre" className="section border-y border-line">
+    <section id="commander" aria-labelledby="commander-titre" className="section on-green">
       <div className="wrap">
         <div className="section-head">
           <h2 id="commander-titre">Commander en quatre étapes</h2>
-          <p className="text-muted">Tout se fait par message, sans compte ni paiement en ligne.</p>
+          <p className="text-on-brand">Tout se fait par message, sans compte ni paiement en ligne.</p>
         </div>
 
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {orderSteps.map((step, index) => (
-            <li key={step.title} className="border-t-2 border-brand pt-5">
-              <span className="font-display text-4xl text-brand" aria-hidden="true">
+            <li
+              key={step.title}
+              className="grid grid-cols-[3rem_1fr] border-t border-paper/30 py-5 sm:block sm:pb-0"
+            >
+              <span className="font-display text-4xl leading-none" aria-hidden="true">
                 {index + 1}
               </span>
-              <h3 className="mt-3 text-xl">{step.title}</h3>
-              <p className="mt-2 text-muted">{step.text}</p>
+              <div className="sm:mt-4">
+                <h3 className="text-xl">{step.title}</h3>
+                <p className="mt-1 text-on-brand sm:mt-2">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>
 
-        <div className="mt-12">
+        {/* Sur téléphone, la barre fixe du bas porte déjà ce bouton. */}
+        <div className="mt-12 hidden md:block">
           <WhatsAppButton />
         </div>
       </div>

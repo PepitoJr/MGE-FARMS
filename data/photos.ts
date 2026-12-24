@@ -1,14 +1,16 @@
 /*
   Photos d'illustration, en attendant les photos de la ferme.
 
-  Ce ne sont PAS des photos de MGE Farms : elles viennent de Wikimedia Commons,
-  sous licence libre (CC BY ou CC BY-SA), et le pied de page le dit avec les crédits.
+  Ce ne sont PAS des photos de MGE Farms : elles viennent de Wikimedia Commons
+  (licences CC BY ou CC BY-SA) ou d'Unsplash (licence Unsplash), et le pied de page le dit avec les crédits.
   Remplacez chaque fichier de public/images/ par la photo de la ferme du même sujet,
   puis supprimez son champ `credit` (la photo est alors celle de la ferme).
 */
 
 export type Credit = {
   by: string;
+  /** Site d'où vient la photo. Wikimedia Commons si absent. */
+  source?: string;
   licence: string;
   licenceUrl: string;
   page: string;
@@ -64,29 +66,16 @@ export const photos = {
     },
   },
   pouletPret: {
-    src: "/images/poulet-pret-a-cuire.jpg",
-    alt: "Poulet entier plumé et nettoyé, suspendu",
-    width: 960,
-    height: 1280,
-    position: "50% 35%",
-    credit: {
-      by: "Thamizhpparithi Maari",
-      licence: "CC BY-SA 3.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-      page: "https://commons.wikimedia.org/wiki/File:A_closeup_of_dressed_chicken.JPG",
-    },
-  },
-  lapinChair: {
-    src: "/images/lapin-chair.jpg",
-    alt: "Lapin fauve à l'entrée de son clapier en bois grillagé",
+    src: "/images/poulet-entier-planche.jpg",
+    alt: "Poulet entier plumé et nettoyé, sur une planche en bois avec du citron et des herbes",
     width: 1920,
-    height: 1440,
-    position: "50% 40%",
+    height: 1280,
     credit: {
-      by: "ScottishFinnishRadish",
-      licence: "CC BY-SA 4.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      page: "https://commons.wikimedia.org/wiki/File:Palomino_rabbit_with_kit.jpg",
+      by: "JK Sloan",
+      source: "Unsplash",
+      licence: "Licence Unsplash",
+      licenceUrl: "https://unsplash.com/fr/licence",
+      page: "https://unsplash.com/fr/photos/viande-de-poulet-crue-sur-une-planche-a-decouper-en-bois-brun-9zLa37VNL38",
     },
   },
   lapinsRace: {
@@ -94,7 +83,6 @@ export const photos = {
     alt: "Deux lapins de race californienne, blancs aux oreilles et au nez noirs, sur la paille",
     width: 960,
     height: 706,
-    position: "15% 50%",
     credit: {
       by: "Pleple2000",
       licence: "CC BY-SA 3.0",
