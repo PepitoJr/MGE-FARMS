@@ -94,6 +94,7 @@ export const photos = {
     alt: "Deux lapins de race californienne, blancs aux oreilles et au nez noirs, sur la paille",
     width: 960,
     height: 706,
+    position: "15% 50%",
     credit: {
       by: "Pleple2000",
       licence: "CC BY-SA 3.0",

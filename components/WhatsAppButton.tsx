@@ -4,11 +4,14 @@ import { whatsappLink } from "@/data/site";
 /** Le bouton principal du site : ouvre WhatsApp avec le message prérempli. */
 export function WhatsAppButton({
   product,
+  details,
   label = "Commander sur WhatsApp",
   ariaLabel,
   className = "",
 }: {
   product?: string;
+  /** Précision à demander dans le message, par exemple « Âge et sexe ». */
+  details?: string;
   label?: string;
   ariaLabel?: string;
   className?: string;
@@ -16,7 +19,7 @@ export function WhatsAppButton({
   return (
     <a
       className={`btn ${className}`}
-      href={whatsappLink(product)}
+      href={whatsappLink(product, details)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}

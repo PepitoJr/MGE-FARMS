@@ -7,7 +7,7 @@ export function Faq() {
       <div className="wrap grid gap-10 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-4">
           <h2 id="questions-titre">Questions fréquentes</h2>
-          <p className="mt-4 text-muted">Livraison, quantités, réservation et paiement.</p>
+          <p className="mt-4 text-muted">Livraison, quantités, réservation, formation et paiement.</p>
         </div>
 
         <dl className="md:col-span-8">

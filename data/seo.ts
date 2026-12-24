@@ -5,7 +5,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 export const seo = {
   title: `Poulets de chair et lapins à ${site.city}, ${districtsText} | ${site.name}`,
-  description: `Poulets de chair vivants ou prêts à cuire, lapins de chair et reproducteurs, élevés ${districtsAt}, ${site.city}. Commande sur WhatsApp, livraison dans ${site.delivery.zone}.`,
+  description: `Poulets de chair vivants ou prêts à cuire, lapins mâles et femelles de 1 à 7 mois, élevés ${districtsAt}, ${site.city}. Commande sur WhatsApp, livraison dans ${site.delivery.zone}.`,
 };
 
 /** Données structurées LocalBusiness : uniquement les informations visibles sur la page. */

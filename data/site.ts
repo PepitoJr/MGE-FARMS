@@ -37,11 +37,20 @@ export type ProductRow = {
   price: Val;
 };
 
+/** Tableau de prix à trois colonnes : âge, mâle, femelle. */
+export type PriceGrid = {
+  caption: string;
+  columns: [string, string, string];
+  rows: [string, string, string][];
+};
+
 export type Product = {
   id: string;
   name: string;
   summary: string;
   rows: ProductRow[];
+  /** Grille de prix par âge et par sexe. La fiche occupe alors toute la largeur. */
+  priceGrid?: PriceGrid;
   /** Ligne supplémentaire, par exemple les races. */
   extra?: { label: string; value: Val };
   availability: Val;
@@ -49,7 +58,11 @@ export type Product = {
   confirm?: string;
   /** Nom utilisé dans le message WhatsApp prérempli. */
   orderName: string;
+  /** Précision demandée dans le message WhatsApp, par exemple l'âge et le sexe. */
+  orderDetails?: string;
   photo: PhotoSlotData;
+  /** Deuxième photo, pour une fiche en pleine largeur. */
+  secondPhoto?: PhotoSlotData;
 };
 
 export const site = {
@@ -92,7 +105,7 @@ export const site = {
 export const hero = {
   title: "Poulets de chair et lapins de race, élevés à Yaoundé",
   subline:
-    "Poulet vivant de 2,1 à 4 kg, de 4 000 à 7 000 FCFA. Lapins de chair et reproducteurs. Livraison dans Yaoundé.",
+    "Poulet vivant de 2,1 à 4 kg, de 4 000 à 7 000 FCFA. Lapin de 1 à 7 mois, de 2 500 à 18 000 FCFA. Livraison dans Yaoundé.",
   photo: { subject: "Vue d'ensemble de la ferme ou du bâtiment", image: photos.ferme } as PhotoSlotData,
 };
 
@@ -126,32 +139,33 @@ export const products: Product[] = [
     photo: { subject: "Produit prêt à être remis au client", image: photos.pouletPret },
   },
   {
-    id: "lapin-chair",
-    name: "Lapin de chair",
-    summary: "Vendu vivant ou nettoyé, prêt à cuire.",
+    id: "lapins",
+    name: "Lapins, mâles et femelles",
+    summary: "Vendus vivants, de 1 à 7 mois, pour la table ou pour démarrer un élevage.",
+    // Grille de la ferme, décembre 2026 : images/grille-prix-lapins-2026-12.jpg. Prix par lapin.
+    priceGrid: {
+      caption: "Prix d'un lapin vivant, en FCFA, selon l'âge et le sexe",
+      columns: ["Âge", "Mâle", "Femelle"],
+      rows: [
+        ["1 mois", "2 500", "3 000"],
+        ["2 mois", "3 500", "4 000"],
+        ["3 mois", "5 000", "6 000"],
+        ["4 mois", "7 000", "8 500"],
+        ["5 mois", "9 000", "11 000"],
+        ["6 mois", "12 000", "15 000"],
+        ["7 mois", "14 000", "18 000"],
+      ],
+    },
     rows: [
-      // Estimations : repères camerounais de 5 000 à 8 000 FCFA le lapin selon le poids.
-      { label: "Vivant, 2 à 2,5 kg", price: est("7 000 FCFA") },
-      { label: "Nettoyé, prêt à cuire", price: est("7 500 FCFA") },
-    ],
-    availability: est("Sur commande"),
-    orderName: "lapin de chair",
-    photo: { subject: "Lapins de chair", image: photos.lapinChair },
-  },
-  {
-    id: "lapin-reproducteur",
-    name: "Lapins reproducteurs et lapereaux",
-    summary: "Mâles, femelles et lapereaux sevrés, pour démarrer ou renouveler un élevage.",
-    rows: [
-      // Estimations : lapine gestante vers 20 000 FCFA, lapereau vers 5 000 FCFA au Cameroun.
-      { label: "Mâle reproducteur", price: est("15 000 FCFA") },
-      { label: "Femelle reproductrice", price: est("15 000 FCFA") },
-      { label: "Lapereau sevré", price: est("5 000 FCFA") },
+      // La grille ne donne que le prix du lapin vivant : prix du nettoyage pas encore fixé par la ferme.
+      { label: "Nettoyé, prêt à cuire", price: "Prix confirmé sur WhatsApp" },
     ],
     extra: { label: "Races", value: est("Néo-Zélandais blanc, Californien") },
     availability: est("Sur commande"),
-    orderName: "lapin reproducteur",
+    orderName: "lapin",
+    orderDetails: "Âge et sexe de chaque lapin",
     photo: { subject: "Lapins, une photo nette par race", image: photos.lapinsRace },
+    secondPhoto: { subject: "Lapins de chair", image: photos.lapinChair },
   },
 ];
 
@@ -197,7 +211,8 @@ export const about = {
   trainings:
     "Élevage de poulets de chair et de lapins, appris auprès de techniciens et d'éleveurs de la région." as Maybe,
   /** Services relevés sur les affiches de la ferme. */
-  services: "La ferme construit aussi des clapiers et conseille les éleveurs de lapins.",
+  services:
+    "La ferme construit aussi des clapiers, conseille les éleveurs de lapins et propose une formation en cuniculture, l'élevage de lapins.",
 };
 
 export type FaqItem = { question: string; answer: Maybe; known?: string };
@@ -221,15 +236,22 @@ export const faq: FaqItem[] = [
       "Oui. Donnez sur WhatsApp le nombre de poulets et la date souhaitée : nous les réservons dans la bande en cours ou la suivante. Une avance peut être demandée pour une grosse commande.",
   },
   {
+    // Formation confirmée par la ferme le 24 décembre 2026. Prix pas encore fixé : l'ajouter ici ensuite.
+    question: "Proposez-vous une formation en élevage de lapins ?",
+    answer:
+      "Oui, MGE Farms propose une formation en cuniculture. Le prix n'est pas encore fixé : écrivez-nous sur WhatsApp pour dire que vous êtes intéressé.",
+  },
+  {
     question: "Quels modes de paiement acceptez-vous ?",
     answer: "Espèces, Orange Money ou MTN Mobile Money, au retrait ou à la livraison.",
   },
 ];
 
-/** Lien wa.me avec le message prérempli du brief. */
-export function whatsappLink(product?: string): string {
+/** Lien wa.me avec le message prérempli du brief, et une ligne de précision si le produit en demande une. */
+export function whatsappLink(product?: string, details?: string): string {
   const text = [
     `Bonjour MGE Farms, je suis intéressé par : ${product ?? "vos produits"}.`,
+    ...(details ? [`${details} :`] : []),
     "Quantité :",
     "Ville ou quartier :",
   ].join("\n");

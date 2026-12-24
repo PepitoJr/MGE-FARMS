@@ -1,7 +1,34 @@
-import { products } from "@/data/site";
+import { products, type PriceGrid } from "@/data/site";
 import { PhotoSlot } from "./PhotoSlot";
 import { Confirm, Value } from "./Todo";
 import { WhatsAppButton } from "./WhatsAppButton";
+
+/** Grille de prix : une ligne par âge, une colonne par sexe. */
+function PriceTable({ grid }: { grid: PriceGrid }) {
+  return (
+    <table className="price-table mt-6">
+      <caption>{grid.caption}</caption>
+      <thead>
+        <tr>
+          {grid.columns.map((column) => (
+            <th key={column} scope="col">
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {grid.rows.map(([age, male, female]) => (
+          <tr key={age}>
+            <th scope="row">{age}</th>
+            <td>{male}</td>
+            <td>{female}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 export function Products() {
   return (
@@ -16,8 +43,23 @@ export function Products() {
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {products.map((product) => (
-            <li key={product.id} id={product.id} className="card flex flex-col">
-              <PhotoSlot photo={product.photo} ratio="16 / 9" sizes="(min-width: 768px) 46vw, 100vw" />
+            <li key={product.id} id={product.id} className={`card flex flex-col ${product.priceGrid ? "md:col-span-2 md:flex-row" : ""}`}>
+              {product.secondPhoto ? (
+                // Pleine largeur : les deux photos côte à côte sur téléphone, empilées à gauche ensuite.
+                <div className="grid shrink-0 grid-cols-2 md:w-[44%] md:grid-cols-1 md:grid-rows-2">
+                  {[product.photo, product.secondPhoto].map((photo) => (
+                    <PhotoSlot
+                      key={photo.subject}
+                      photo={photo}
+                      ratio="var(--duo-ratio)"
+                      sizes="(min-width: 768px) 42vw, 50vw"
+                      className="photo-duo"
+                    />
+                  ))}
+                </div>
+              ) : (
+                <PhotoSlot photo={product.photo} ratio="16 / 9" sizes="(min-width: 768px) 46vw, 100vw" />
+              )}
 
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <h3 className="text-2xl">{product.name}</h3>
@@ -28,7 +70,9 @@ export function Products() {
                   </p>
                 )}
 
-                <dl className="rows mt-6">
+                {product.priceGrid && <PriceTable grid={product.priceGrid} />}
+
+                <dl className={`rows ${product.priceGrid ? "mt-2" : "mt-6"}`}>
                   {product.rows.map((row) => (
                     <div key={row.label} className="rows__row">
                       <dt>{row.label}</dt>
@@ -56,6 +100,7 @@ export function Products() {
                 <div className="mt-auto pt-8">
                   <WhatsAppButton
                     product={product.orderName}
+                    details={product.orderDetails}
                     label="Commander"
                     ariaLabel={`Commander sur WhatsApp : ${product.name}`}
                   />

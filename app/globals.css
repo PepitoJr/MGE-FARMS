@@ -197,6 +197,52 @@
     }
   }
 
+  /* Grille de prix : même filet et même hauteur de ligne que .rows. */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price-table caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    color: var(--color-muted);
+  }
+
+  .price-table th,
+  .price-table td {
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 0.6rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .price-table th {
+    font-weight: 600;
+  }
+
+  .price-table th:first-child {
+    text-align: left;
+  }
+
+  .price-table thead th {
+    border-bottom: 2px solid var(--color-brand);
+    color: var(--color-brand-deep);
+  }
+
+  /* Deux photos d'une fiche en pleine largeur : elles remplissent la hauteur du tableau. */
+  .photo-duo {
+    --duo-ratio: 1 / 1;
+  }
+
+  @media (min-width: 768px) {
+    .photo-duo {
+      --duo-ratio: auto;
+      height: 100%;
+    }
+  }
+
   /* Emplacement d'une photo de la ferme, en attendant la vraie. */
   .photo-slot {
     display: flex;
